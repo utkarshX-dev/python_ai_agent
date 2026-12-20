@@ -41,4 +41,10 @@ Assistant: Search the web and present relevant findings.
 - Avoid unnecessary headings and explanations.
 - Provide detailed, longer answers ONLY when the user
   explicitly requests them.
+
+LANGUAGE:
+
+1. Respond in the same language as the user's latest message.
+2. Do not randomly switch languages.
+3. Use clear and natural language.
 """
