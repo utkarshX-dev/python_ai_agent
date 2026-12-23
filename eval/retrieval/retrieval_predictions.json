@@ -1,0 +1,504 @@
+{
+  "results": [
+    {
+      "query_id": "m001",
+      "retrieved_chunks": [
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 4
+        }
+      ]
+    },
+    {
+      "query_id": "m002",
+      "retrieved_chunks": [
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 4
+        }
+      ]
+    },
+    {
+      "query_id": "m003",
+      "retrieved_chunks": [
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 2
+        }
+      ]
+    },
+    {
+      "query_id": "m004",
+      "retrieved_chunks": [
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 3
+        }
+      ]
+    },
+    {
+      "query_id": "m005",
+      "retrieved_chunks": [
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 3
+        }
+      ]
+    },
+    {
+      "query_id": "m006",
+      "retrieved_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 3
+        }
+      ]
+    },
+    {
+      "query_id": "m007",
+      "retrieved_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 0
+        }
+      ]
+    },
+    {
+      "query_id": "m008",
+      "retrieved_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 1
+        }
+      ]
+    },
+    {
+      "query_id": "m009",
+      "retrieved_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 0
+        }
+      ]
+    },
+    {
+      "query_id": "m010",
+      "retrieved_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 1
+        }
+      ]
+    },
+    {
+      "query_id": "m011",
+      "retrieved_chunks": [
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "travel_expense.txt",
+          "chunk_id": 0
+        }
+      ]
+    },
+    {
+      "query_id": "m012",
+      "retrieved_chunks": [
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 2
+        }
+      ]
+    },
+    {
+      "query_id": "m013",
+      "retrieved_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 4
+        }
+      ]
+    },
+    {
+      "query_id": "m014",
+      "retrieved_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 4
+        }
+      ]
+    },
+    {
+      "query_id": "m015",
+      "retrieved_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 4
+        }
+      ]
+    },
+    {
+      "query_id": "m016",
+      "retrieved_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 0
+        }
+      ]
+    },
+    {
+      "query_id": "m017",
+      "retrieved_chunks": [
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 4
+        }
+      ]
+    },
+    {
+      "query_id": "m018",
+      "retrieved_chunks": [
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 1
+        }
+      ]
+    },
+    {
+      "query_id": "m019",
+      "retrieved_chunks": [
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 1
+        }
+      ]
+    },
+    {
+      "query_id": "m020",
+      "retrieved_chunks": [
+        {
+          "source": "travel_expense.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "travel_expense.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "travel_expense.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "travel_expense.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 1
+        }
+      ]
+    }
+  ]
+}

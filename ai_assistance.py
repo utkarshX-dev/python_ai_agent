@@ -1,5 +1,6 @@
 
 import os
+import json
 from types import SimpleNamespace
 
 from openai import OpenAI
@@ -8,6 +9,7 @@ from dotenv import load_dotenv
 from tools import TOOLS, run_tools
 from utilities.utilities import log
 from prompts.system_prompt import SYSTEM_PROMPT
+
 
 load_dotenv()
 
@@ -18,12 +20,14 @@ client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY"),
 )
 
+
 messages = [
     {
         "role": "system",
         "content": SYSTEM_PROMPT
     }
 ]
+
 
 while True:
 
@@ -33,7 +37,7 @@ while True:
             "\n👦 Enter your message (or type 'exit' to quit): "
         )
 
-        if userInput.lower() in ["exit", "quit", "bye"]:
+        if userInput.lower().strip() in ["exit", "quit", "bye"]:
             break
 
         messages.append({
@@ -42,6 +46,9 @@ while True:
         })
 
         for step in range(MAX_STEPS):
+
+            full_response = ""
+            calls = {}
 
             try:
 
@@ -53,10 +60,7 @@ while True:
                     stream=True
                 )
 
-                full_response = ""
-                calls = {}
-
-                # Process streaming chunks
+                # Process streaming response
                 for chunk in stream:
 
                     if not chunk.choices:
@@ -64,12 +68,12 @@ while True:
 
                     delta = chunk.choices[0].delta
 
-                    # 1. Stream content
+                    # Stream assistant text
                     if delta.content:
                         print(delta.content, end="", flush=True)
                         full_response += delta.content
 
-                    # 2. Accumulate tool calls
+                    # Accumulate tool calls
                     for tc in (delta.tool_calls or []):
 
                         obj = calls.setdefault(
@@ -99,9 +103,9 @@ while True:
                 print()
 
             except KeyboardInterrupt:
+
                 print("\n\n🛑 Stopped by you.")
 
-                # Preserve already received text
                 if full_response:
                     messages.append({
                         "role": "assistant",
@@ -111,6 +115,7 @@ while True:
                 break
 
             except Exception as e:
+
                 print(f"\n\n❌ API Error: {e}")
 
                 if full_response:
@@ -121,11 +126,12 @@ while True:
 
                 break
 
+            # Collect completed tool calls
             tool_calls = [
                 calls[i] for i in sorted(calls)
             ]
 
-            # Case 1: Final response
+            # CASE 1: Final response
             if not tool_calls:
 
                 messages.append({
@@ -136,7 +142,7 @@ while True:
                 log("Final response generated.")
                 break
 
-            # Case 2: Tool execution
+            # CASE 2: Tool execution
             messages.append({
                 "role": "assistant",
                 "content": full_response or None,
@@ -154,18 +160,20 @@ while True:
             })
 
             log(
-                f"Step {step + 1}: Model requested "
-                f"{len(tool_calls)} tool calls."
+                f"Step {step + 1}: Executing "
+                f"{len(tool_calls)} tool(s)."
             )
 
             try:
+
                 tool_results = run_tools(tool_calls)
 
+                # Append tool results to conversation
                 for result in tool_results:
                     messages.append(result)
-                    log(f"Tool result: {result['content']}")
 
             except Exception as e:
+
                 print(f"\n❌ Tool execution error: {e}")
                 break
 
@@ -184,7 +192,9 @@ while True:
             })
 
     except KeyboardInterrupt:
+
         print("\n\n🛑 Stopped by you.")
         continue
+
 
 print("\n👋 Goodbye!")

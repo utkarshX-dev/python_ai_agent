@@ -1,0 +1,186 @@
+{
+  "dataset_name": "Zorvex RAG generation evaluation",
+  "version": 1,
+  "queries": [
+    {
+      "query_id": "m001",
+      "query": "What are the standard office hours and workweek, and how often can staff work from home or work fully remotely?",
+      "relevant_chunks": [
+        {"source": "hr_docs.txt", "chunk_id": 0},
+        {"source": "hr_docs.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "Core hours are 10 AM to 4 PM, employees work 8 hours per day, and the office is open Monday to Friday. Employees may work from home up to 2 days weekly with manager approval; fully remote work requires HR director approval."
+    },
+    {
+      "query_id": "m002",
+      "query": "What happens during a new hire's first day, how long is their buddy assigned, and when do they receive their laptop and onboarding checklist?",
+      "relevant_chunks": [
+        {"source": "hr_docs.txt", "chunk_id": 2},
+        {"source": "hiring_process.txt", "chunk_id": 3}
+      ],
+      "reference_answer": "On the first day, a new hire completes HR formalities, collects an ID card, and attends orientation; a buddy is assigned for 30 days. The laptop arrives within one day of joining, and HR sends the onboarding checklist two days before joining."
+    },
+    {
+      "query_id": "m003",
+      "query": "What interview stages does a candidate complete, and what are the offer delivery and acceptance deadlines?",
+      "relevant_chunks": [
+        {"source": "hiring_process.txt", "chunk_id": 0},
+        {"source": "hiring_process.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "The five stages are resume screening, technical rounds 1 and 2, a managerial round, and an HR round. The offer is sent within 5 working days after the final round, and the candidate has 7 days to accept."
+    },
+    {
+      "query_id": "m004",
+      "query": "How much is the referral bonus and when is it paid, and how long does a candidate have to accept an offer?",
+      "relevant_chunks": [
+        {"source": "hiring_process.txt", "chunk_id": 2},
+        {"source": "hiring_process.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "The referral bonus is 25,000 rupees, paid after the new joiner completes 90 days. A candidate has 7 days to accept an offer."
+    },
+    {
+      "query_id": "m005",
+      "query": "When are performance reviews held and what rating qualifies for a bonus, and how does the notice period differ for employees during their first six months?",
+      "relevant_chunks": [
+        {"source": "hr_docs.txt", "chunk_id": 3},
+        {"source": "hr_docs.txt", "chunk_id": 4}
+      ],
+      "reference_answer": "Performance reviews happen in April and October, on a 1-to-5 scale; a rating of 4 or higher qualifies for bonus eligibility. The standard notice period is 60 days, while employees in their first 6 months have a 30-day notice period."
+    },
+    {
+      "query_id": "m006",
+      "query": "Compare annual casual and earned leave allowances, including advance notice for casual leave and the earned-leave carry-forward limit.",
+      "relevant_chunks": [
+        {"source": "leave_policy.txt", "chunk_id": 0},
+        {"source": "leave_policy.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "Employees receive 12 casual-leave days per year; apply at least one day in advance, and unused casual leave does not carry forward. Earned leave accrues at 1.5 days monthly, or 18 days yearly, with up to 30 days carried forward."
+    },
+    {
+      "query_id": "m007",
+      "query": "How many paid sick days are available and when is a medical certificate needed, and what longer leave can someone request after more than ten sick days?",
+      "relevant_chunks": [
+        {"source": "leave_policy.txt", "chunk_id": 2},
+        {"source": "medical_policy.txt", "chunk_id": 2}
+      ],
+      "reference_answer": "Employees receive 10 paid sick-leave days annually; a medical certificate is required for more than 2 consecutive sick days. After needing more than 10 sick days, an employee can request up to 60 days of long medical leave with a doctor's certificate and HR approval."
+    },
+    {
+      "query_id": "m008",
+      "query": "How long is paid maternity leave, what is the childbirth hospitalization limit, and how long must an employee have served before maternity cover starts?",
+      "relevant_chunks": [
+        {"source": "leave_policy.txt", "chunk_id": 3},
+        {"source": "medical_policy.txt", "chunk_id": 3}
+      ],
+      "reference_answer": "Maternity leave is 26 weeks of paid leave. Childbirth hospitalization is covered up to 75,000 rupees, and maternity insurance cover begins after 9 months of service."
+    },
+    {
+      "query_id": "m009",
+      "query": "When must paternity leave be taken and for how long, and where is leave requested and who approves it?",
+      "relevant_chunks": [
+        {"source": "leave_policy.txt", "chunk_id": 3},
+        {"source": "leave_policy.txt", "chunk_id": 4}
+      ],
+      "reference_answer": "Paternity leave is 10 working days and must be used within 3 months of the child's birth. Apply through the Zorvex PeopleHub portal; the reporting manager approves leave."
+    },
+    {
+      "query_id": "m010",
+      "query": "How do employees request and get approval for leave, what makes an absence unauthorized, and how early must casual leave be requested?",
+      "relevant_chunks": [
+        {"source": "leave_policy.txt", "chunk_id": 4},
+        {"source": "leave_policy.txt", "chunk_id": 0}
+      ],
+      "reference_answer": "Request leave in the Zorvex PeopleHub portal for reporting-manager approval. An unapproved absence longer than 3 days is unauthorized. Casual leave must be requested at least one day in advance."
+    },
+    {
+      "query_id": "m011",
+      "query": "What family health insurance coverage is provided and can parents be added, and how do cashless treatment and reimbursement claims work?",
+      "relevant_chunks": [
+        {"source": "medical_policy.txt", "chunk_id": 0},
+        {"source": "medical_policy.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "Employees and their families have a 5-lakh-rupee family-floater policy; parents can be added at extra cost. Cashless treatment is available at network hospitals. For other hospitals, submit reimbursement claims within 30 days of discharge."
+    },
+    {
+      "query_id": "m012",
+      "query": "What annual health screening is offered, are dental and eye treatments covered, and what family insurance does the company provide?",
+      "relevant_chunks": [
+        {"source": "medical_policy.txt", "chunk_id": 4},
+        {"source": "medical_policy.txt", "chunk_id": 0}
+      ],
+      "reference_answer": "Employees receive one free annual health checkup at a partner clinic; dental and eye treatment are not covered. The family-floater insurance covers the employee and family for 5 lakh rupees, with parents available at extra cost."
+    },
+    {
+      "query_id": "m013",
+      "query": "For incident INC-4021, how long was the payment service down and when did the configuration change, alert, rollback, and restoration occur?",
+      "relevant_chunks": [
+        {"source": "rca_docs.txt", "chunk_id": 0},
+        {"source": "rca_docs.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "The service was down for 47 minutes. The configuration change was deployed at 10:05 AM, alerts fired at 10:12 AM, rollback happened at 10:40 AM, and full restoration was at 10:52 AM."
+    },
+    {
+      "query_id": "m014",
+      "query": "What caused the payment outage in INC-4021, and how many payments failed while the service was down?",
+      "relevant_chunks": [
+        {"source": "rca_docs.txt", "chunk_id": 2},
+        {"source": "rca_docs.txt", "chunk_id": 0}
+      ],
+      "reference_answer": "A configuration change reduced the database connection pool from 200 to 20, exhausting it under normal traffic and causing payment requests to time out. About 3,200 payments failed during the 47-minute outage."
+    },
+    {
+      "query_id": "m015",
+      "query": "How was the INC-4021 outage fixed, what connection-pool value was restored, and when was service fully recovered?",
+      "relevant_chunks": [
+        {"source": "rca_docs.txt", "chunk_id": 3},
+        {"source": "rca_docs.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "The configuration change was rolled back and the database connection pool restored to 200. Service was fully restored at 10:52 AM."
+    },
+    {
+      "query_id": "m016",
+      "query": "What safeguards now apply to configuration changes, and what connection-pool failure caused the earlier payment incident?",
+      "relevant_chunks": [
+        {"source": "rca_docs.txt", "chunk_id": 4},
+        {"source": "rca_docs.txt", "chunk_id": 2}
+      ],
+      "reference_answer": "Changes require a second engineer's review and staging tests with production-like traffic; an alert fires when pool use exceeds 80%. The incident was caused by reducing the connection pool from 200 to 20, exhausting it and timing out requests."
+    },
+    {
+      "query_id": "m017",
+      "query": "What approval and size limits apply to pull requests, and what branch patterns are allowed and protected?",
+      "relevant_chunks": [
+        {"source": "tech_docs.txt", "chunk_id": 0},
+        {"source": "tech_docs.txt", "chunk_id": 2}
+      ],
+      "reference_answer": "Pull requests need 2 approvals and should be under 400 lines; larger changes should be split. Branches use feature/short-description or bugfix/ticket-id, and main is protected against direct pushes."
+    },
+    {
+      "query_id": "m018",
+      "query": "When can production deployments happen, are Friday deployments allowed, and can developers push directly to the protected main branch?",
+      "relevant_chunks": [
+        {"source": "tech_docs.txt", "chunk_id": 1},
+        {"source": "tech_docs.txt", "chunk_id": 2}
+      ],
+      "reference_answer": "Production deployments are allowed Tuesdays and Thursdays from 11 AM to 4 PM; Friday deployments are not allowed. The protected main branch cannot be pushed to directly."
+    },
+    {
+      "query_id": "m019",
+      "query": "How long is an on-call rotation and when does handover happen, and during which days and hours are production deployments permitted?",
+      "relevant_chunks": [
+        {"source": "tech_docs.txt", "chunk_id": 3},
+        {"source": "tech_docs.txt", "chunk_id": 1}
+      ],
+      "reference_answer": "On-call rotations last one week, with handover every Monday at 10 AM and a short note from the outgoing engineer. Production deployments are allowed Tuesdays and Thursdays from 11 AM to 4 PM, not Fridays."
+    },
+    {
+      "query_id": "m020",
+      "query": "When are travel expenses due and how soon are approved claims reimbursed, and what receipt exception applies to low-cost expenses?",
+      "relevant_chunks": [
+        {"source": "travel_expense.txt", "chunk_id": 0},
+        {"source": "travel_expense.txt", "chunk_id": 3}
+      ],
+      "reference_answer": "Submit trip expense claims within 30 days with receipts; approved claims are reimbursed within 7 working days. Claims without receipts are rejected except expenses under 500 rupees, which may be self-declared."
+    }
+  ]
+}

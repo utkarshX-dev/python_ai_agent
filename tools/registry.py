@@ -1,11 +1,12 @@
 from .time_tools import get_current_time
 from .weather_tools import get_city, get_weather
 from .web_tools import web_fetch, web_search
+from .search_knowledge_base import search_knowledge_base 
 
 
 TOOLS = [
     {
-        "type": "function",
+        "type": "function", 
         "function": {
             "name": "get_current_time",
             "description": "Get the current date and time.",
@@ -90,7 +91,36 @@ TOOLS = [
                 "required": ["url"]
             }
         }
-    }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_knowledge_base",
+            "description": (
+            "Search the internal knowledge base of Zorvex Technologies. "
+            "The knowledge base contains company-specific documents "
+            "covering HR policies, leave policies, medical benefits, "
+            "hiring and recruitment, technical documentation, "
+            "root cause analysis (RCA), and travel expense reports. "
+            "Use this tool whenever the user asks about Zorvex Technologies, "
+            "its employees, internal policies, benefits, procedures, "
+            "or company-specific information. "
+            "Do not use it for general knowledge questions."
+        ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": ("A short, self-contained search query. "
+                        "Rewrite the user's question to capture "
+                        "the relevant company-specific information.")
+                    }
+                },
+                "required": ["query"]
+            }
+        }
+    }           
 ]
 
 
@@ -99,5 +129,6 @@ FUNCTION_NAME_TO_FUNCTION_MAPPING = {
     "get_weather": get_weather,
     "get_city": get_city,
     "web_search": web_search,
-    "web_fetch": web_fetch
+    "web_fetch": web_fetch,
+    "search_knowledge_base": search_knowledge_base
 }

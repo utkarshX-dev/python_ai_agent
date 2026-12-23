@@ -1,0 +1,495 @@
+{
+  "dataset_name": "Zorvex RAG LLM generation evaluation fixture",
+  "version": 1,
+  "status": "synthetic_test_data_not_measured_evaluation",
+  "description": "Twenty candidate LLM responses aligned to the supplied Zorvex questions and reference answers. A small number of responses contain intentional factual errors or omissions to test evaluators.",
+  "metrics_to_evaluate": [
+    "faithfulness",
+    "answer_relevancy",
+    "answer_correctness",
+    "hallucination_detection"
+  ],
+  "important_limitation": "The supplied source contained reference answers and relevant chunk IDs, but not the actual chunk text. evaluation_context_proxy is therefore a proxy, not retrieved evidence. Use actual retrieved chunk text for valid faithfulness and hallucination evaluation.",
+  "queries": [
+    {
+      "query_id": "m001",
+      "query": "What are the standard office hours and workweek, and how often can staff work from home or work fully remotely?",
+      "relevant_chunks": [
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "Core hours are 10 AM to 4 PM, employees work 8 hours per day, and the office is open Monday to Friday. Employees may work from home up to 2 days weekly with manager approval; fully remote work requires HR director approval.",
+      "generated_answer": "The standard workweek is Monday to Friday, with 8 working hours per day and core hours from 10 AM to 4 PM. Staff may work from home up to 2 days per week with manager approval. Fully remote work requires approval from the HR director.",
+      "evaluation_context_proxy": "Core hours are 10 AM to 4 PM, employees work 8 hours per day, and the office is open Monday to Friday. Employees may work from home up to 2 days weekly with manager approval; fully remote work requires HR director approval.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m002",
+      "query": "What happens during a new hire's first day, how long is their buddy assigned, and when do they receive their laptop and onboarding checklist?",
+      "relevant_chunks": [
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 3
+        }
+      ],
+      "reference_answer": "On the first day, a new hire completes HR formalities, collects an ID card, and attends orientation; a buddy is assigned for 30 days. The laptop arrives within one day of joining, and HR sends the onboarding checklist two days before joining.",
+      "generated_answer": "On the first day, the new hire completes HR formalities, collects an ID card and attends orientation. A buddy is assigned for 30 days. The laptop is provided within one day of joining, and HR sends the onboarding checklist 2 days before the joining date.",
+      "evaluation_context_proxy": "On the first day, a new hire completes HR formalities, collects an ID card, and attends orientation; a buddy is assigned for 30 days. The laptop arrives within one day of joining, and HR sends the onboarding checklist two days before joining.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m003",
+      "query": "What interview stages does a candidate complete, and what are the offer delivery and acceptance deadlines?",
+      "relevant_chunks": [
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "The five stages are resume screening, technical rounds 1 and 2, a managerial round, and an HR round. The offer is sent within 5 working days after the final round, and the candidate has 7 days to accept.",
+      "generated_answer": "The candidate goes through resume screening, two technical rounds, a managerial round and an HR round. The offer is sent within 5 working days after the final round, and the candidate has 7 days to accept it.",
+      "evaluation_context_proxy": "The five stages are resume screening, technical rounds 1 and 2, a managerial round, and an HR round. The offer is sent within 5 working days after the final round, and the candidate has 7 days to accept.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m004",
+      "query": "How much is the referral bonus and when is it paid, and how long does a candidate have to accept an offer?",
+      "relevant_chunks": [
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "hiring_process.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "The referral bonus is 25,000 rupees, paid after the new joiner completes 90 days. A candidate has 7 days to accept an offer.",
+      "generated_answer": "The referral bonus is ₹30,000 and is paid after the new joiner completes 90 days. Candidates have 7 days to accept an offer.",
+      "evaluation_context_proxy": "The referral bonus is 25,000 rupees, paid after the new joiner completes 90 days. A candidate has 7 days to accept an offer.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m005",
+      "query": "When are performance reviews held and what rating qualifies for a bonus, and how does the notice period differ for employees during their first six months?",
+      "relevant_chunks": [
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "hr_docs.txt",
+          "chunk_id": 4
+        }
+      ],
+      "reference_answer": "Performance reviews happen in April and October, on a 1-to-5 scale; a rating of 4 or higher qualifies for bonus eligibility. The standard notice period is 60 days, while employees in their first 6 months have a 30-day notice period.",
+      "generated_answer": "Performance reviews take place in April and October. Employees need a rating of at least 4 out of 5 to qualify for bonus eligibility. The normal notice period is 60 days, reduced to 30 days during the first 6 months of employment.",
+      "evaluation_context_proxy": "Performance reviews happen in April and October, on a 1-to-5 scale; a rating of 4 or higher qualifies for bonus eligibility. The standard notice period is 60 days, while employees in their first 6 months have a 30-day notice period.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m006",
+      "query": "Compare annual casual and earned leave allowances, including advance notice for casual leave and the earned-leave carry-forward limit.",
+      "relevant_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "Employees receive 12 casual-leave days per year; apply at least one day in advance, and unused casual leave does not carry forward. Earned leave accrues at 1.5 days monthly, or 18 days yearly, with up to 30 days carried forward.",
+      "generated_answer": "Employees receive 12 casual-leave days each year and must request casual leave at least one day in advance. Unused casual leave does not carry forward. Earned leave accrues at 1.5 days per month (18 days annually), and up to 30 days can be carried forward.",
+      "evaluation_context_proxy": "Employees receive 12 casual-leave days per year; apply at least one day in advance, and unused casual leave does not carry forward. Earned leave accrues at 1.5 days monthly, or 18 days yearly, with up to 30 days carried forward.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m007",
+      "query": "How many paid sick days are available and when is a medical certificate needed, and what longer leave can someone request after more than ten sick days?",
+      "relevant_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 2
+        }
+      ],
+      "reference_answer": "Employees receive 10 paid sick-leave days annually; a medical certificate is required for more than 2 consecutive sick days. After needing more than 10 sick days, an employee can request up to 60 days of long medical leave with a doctor's certificate and HR approval.",
+      "generated_answer": "Employees receive 10 paid sick-leave days annually. A medical certificate is required when an employee takes more than 2 consecutive sick days. After more than 10 sick days, an employee may request up to 60 days of long medical leave, subject to a doctor's certificate and HR approval.",
+      "evaluation_context_proxy": "Employees receive 10 paid sick-leave days annually; a medical certificate is required for more than 2 consecutive sick days. After needing more than 10 sick days, an employee can request up to 60 days of long medical leave with a doctor's certificate and HR approval.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m008",
+      "query": "How long is paid maternity leave, what is the childbirth hospitalization limit, and how long must an employee have served before maternity cover starts?",
+      "relevant_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 3
+        }
+      ],
+      "reference_answer": "Maternity leave is 26 weeks of paid leave. Childbirth hospitalization is covered up to 75,000 rupees, and maternity insurance cover begins after 9 months of service.",
+      "generated_answer": "Maternity leave is 26 weeks of paid leave. Childbirth hospitalization is covered up to ₹75,000. Coverage starts after 6 months of service.",
+      "evaluation_context_proxy": "Maternity leave is 26 weeks of paid leave. Childbirth hospitalization is covered up to 75,000 rupees, and maternity insurance cover begins after 9 months of service.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m009",
+      "query": "When must paternity leave be taken and for how long, and where is leave requested and who approves it?",
+      "relevant_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 4
+        }
+      ],
+      "reference_answer": "Paternity leave is 10 working days and must be used within 3 months of the child's birth. Apply through the Zorvex PeopleHub portal; the reporting manager approves leave.",
+      "generated_answer": "Paternity leave is 10 working days and must be taken within 3 months of the child's birth. Employees request leave through the Zorvex PeopleHub portal, and their reporting manager approves it.",
+      "evaluation_context_proxy": "Paternity leave is 10 working days and must be used within 3 months of the child's birth. Apply through the Zorvex PeopleHub portal; the reporting manager approves leave.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m010",
+      "query": "How do employees request and get approval for leave, what makes an absence unauthorized, and how early must casual leave be requested?",
+      "relevant_chunks": [
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "leave_policy.txt",
+          "chunk_id": 0
+        }
+      ],
+      "reference_answer": "Request leave in the Zorvex PeopleHub portal for reporting-manager approval. An unapproved absence longer than 3 days is unauthorized. Casual leave must be requested at least one day in advance.",
+      "generated_answer": "Employees submit leave requests through the Zorvex PeopleHub portal for reporting-manager approval. An absence lasting more than 3 days without approval is unauthorized. Casual leave must be requested at least one day in advance.",
+      "evaluation_context_proxy": "Request leave in the Zorvex PeopleHub portal for reporting-manager approval. An unapproved absence longer than 3 days is unauthorized. Casual leave must be requested at least one day in advance.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m011",
+      "query": "What family health insurance coverage is provided and can parents be added, and how do cashless treatment and reimbursement claims work?",
+      "relevant_chunks": [
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "Employees and their families have a 5-lakh-rupee family-floater policy; parents can be added at extra cost. Cashless treatment is available at network hospitals. For other hospitals, submit reimbursement claims within 30 days of discharge.",
+      "generated_answer": "The company provides a ₹5 lakh family-floater health insurance policy for employees and their families. Parents can be added at an additional cost. Cashless treatment is available at network hospitals; for other hospitals, reimbursement claims must be submitted within 30 days after discharge.",
+      "evaluation_context_proxy": "Employees and their families have a 5-lakh-rupee family-floater policy; parents can be added at extra cost. Cashless treatment is available at network hospitals. For other hospitals, submit reimbursement claims within 30 days of discharge.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m012",
+      "query": "What annual health screening is offered, are dental and eye treatments covered, and what family insurance does the company provide?",
+      "relevant_chunks": [
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "medical_policy.txt",
+          "chunk_id": 0
+        }
+      ],
+      "reference_answer": "Employees receive one free annual health checkup at a partner clinic; dental and eye treatment are not covered. The family-floater insurance covers the employee and family for 5 lakh rupees, with parents available at extra cost.",
+      "generated_answer": "Employees receive one free annual health checkup at a partner clinic. Dental and eye treatments are not covered. The family-floater policy provides ₹5 lakh of coverage for the employee and family, and parents can be added at extra cost.",
+      "evaluation_context_proxy": "Employees receive one free annual health checkup at a partner clinic; dental and eye treatment are not covered. The family-floater insurance covers the employee and family for 5 lakh rupees, with parents available at extra cost.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m013",
+      "query": "For incident INC-4021, how long was the payment service down and when did the configuration change, alert, rollback, and restoration occur?",
+      "relevant_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "The service was down for 47 minutes. The configuration change was deployed at 10:05 AM, alerts fired at 10:12 AM, rollback happened at 10:40 AM, and full restoration was at 10:52 AM.",
+      "generated_answer": "The payment service was unavailable for 47 minutes. The configuration change happened at 10:05 AM, alerts fired at 10:12 AM, rollback happened at 10:40 AM, and service was restored at 10:52 AM. No customer payments failed.",
+      "evaluation_context_proxy": "The service was down for 47 minutes. The configuration change was deployed at 10:05 AM, alerts fired at 10:12 AM, rollback happened at 10:40 AM, and full restoration was at 10:52 AM.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m014",
+      "query": "What caused the payment outage in INC-4021, and how many payments failed while the service was down?",
+      "relevant_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 2
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 0
+        }
+      ],
+      "reference_answer": "A configuration change reduced the database connection pool from 200 to 20, exhausting it under normal traffic and causing payment requests to time out. About 3,200 payments failed during the 47-minute outage.",
+      "generated_answer": "The outage happened because a configuration change reduced the database connection pool from 200 to 20. The smaller pool was exhausted under normal traffic, causing payment requests to time out. About 3,200 payments failed during the 47-minute outage.",
+      "evaluation_context_proxy": "A configuration change reduced the database connection pool from 200 to 20, exhausting it under normal traffic and causing payment requests to time out. About 3,200 payments failed during the 47-minute outage.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m015",
+      "query": "How was the INC-4021 outage fixed, what connection-pool value was restored, and when was service fully recovered?",
+      "relevant_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "The configuration change was rolled back and the database connection pool restored to 200. Service was fully restored at 10:52 AM.",
+      "generated_answer": "The team rolled back the configuration change and restored the database connection pool to 200. The service was fully recovered at 10:52 AM.",
+      "evaluation_context_proxy": "The configuration change was rolled back and the database connection pool restored to 200. Service was fully restored at 10:52 AM.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m016",
+      "query": "What safeguards now apply to configuration changes, and what connection-pool failure caused the earlier payment incident?",
+      "relevant_chunks": [
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 4
+        },
+        {
+          "source": "rca_docs.txt",
+          "chunk_id": 2
+        }
+      ],
+      "reference_answer": "Changes require a second engineer's review and staging tests with production-like traffic; an alert fires when pool use exceeds 80%. The incident was caused by reducing the connection pool from 200 to 20, exhausting it and timing out requests.",
+      "generated_answer": "Configuration changes now require review by a second engineer and staging tests using production-like traffic. An alert is triggered when pool utilization exceeds 80%. The earlier incident occurred because the connection pool was reduced from 200 to 20, became exhausted and caused request timeouts.",
+      "evaluation_context_proxy": "Changes require a second engineer's review and staging tests with production-like traffic; an alert fires when pool use exceeds 80%. The incident was caused by reducing the connection pool from 200 to 20, exhausting it and timing out requests.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m017",
+      "query": "What approval and size limits apply to pull requests, and what branch patterns are allowed and protected?",
+      "relevant_chunks": [
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 2
+        }
+      ],
+      "reference_answer": "Pull requests need 2 approvals and should be under 400 lines; larger changes should be split. Branches use feature/short-description or bugfix/ticket-id, and main is protected against direct pushes.",
+      "generated_answer": "Pull requests need one approval and should be under 400 lines. Use feature/short-description or bugfix/ticket-id branches. Direct pushes to main are blocked.",
+      "evaluation_context_proxy": "Pull requests need 2 approvals and should be under 400 lines; larger changes should be split. Branches use feature/short-description or bugfix/ticket-id, and main is protected against direct pushes.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m018",
+      "query": "When can production deployments happen, are Friday deployments allowed, and can developers push directly to the protected main branch?",
+      "relevant_chunks": [
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 1
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 2
+        }
+      ],
+      "reference_answer": "Production deployments are allowed Tuesdays and Thursdays from 11 AM to 4 PM; Friday deployments are not allowed. The protected main branch cannot be pushed to directly.",
+      "generated_answer": "Production deployments are permitted on Tuesdays and Thursdays between 11 AM and 4 PM. Friday deployments are prohibited, and developers cannot push directly to the protected main branch.",
+      "evaluation_context_proxy": "Production deployments are allowed Tuesdays and Thursdays from 11 AM to 4 PM; Friday deployments are not allowed. The protected main branch cannot be pushed to directly.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m019",
+      "query": "How long is an on-call rotation and when does handover happen, and during which days and hours are production deployments permitted?",
+      "relevant_chunks": [
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 3
+        },
+        {
+          "source": "tech_docs.txt",
+          "chunk_id": 1
+        }
+      ],
+      "reference_answer": "On-call rotations last one week, with handover every Monday at 10 AM and a short note from the outgoing engineer. Production deployments are allowed Tuesdays and Thursdays from 11 AM to 4 PM, not Fridays.",
+      "generated_answer": "On-call rotations last one week, with handover every Monday at 10 AM and a short handover note from the outgoing engineer. Production deployments are permitted on Tuesdays and Thursdays from 11 AM to 4 PM; Friday deployments are not allowed.",
+      "evaluation_context_proxy": "On-call rotations last one week, with handover every Monday at 10 AM and a short note from the outgoing engineer. Production deployments are allowed Tuesdays and Thursdays from 11 AM to 4 PM, not Fridays.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    },
+    {
+      "query_id": "m020",
+      "query": "When are travel expenses due and how soon are approved claims reimbursed, and what receipt exception applies to low-cost expenses?",
+      "relevant_chunks": [
+        {
+          "source": "travel_expense.txt",
+          "chunk_id": 0
+        },
+        {
+          "source": "travel_expense.txt",
+          "chunk_id": 3
+        }
+      ],
+      "reference_answer": "Submit trip expense claims within 30 days with receipts; approved claims are reimbursed within 7 working days. Claims without receipts are rejected except expenses under 500 rupees, which may be self-declared.",
+      "generated_answer": "Submit travel claims within 30 days. Approved claims are reimbursed within 5 working days. Receipts are required, except expenses below ₹500 may be self-declared.",
+      "evaluation_context_proxy": "Submit trip expense claims within 30 days with receipts; approved claims are reimbursed within 7 working days. Claims without receipts are rejected except expenses under 500 rupees, which may be self-declared.",
+      "context_note": "Synthetic context proxy derived from the reference answer for evaluator dry-runs. Replace with the actual retrieved chunk text before reporting faithfulness or hallucination scores as measured results.",
+      "manual_test_intent": {
+        "faithfulness": "Check whether every factual claim in generated_answer is supported by evaluation_context_proxy.",
+        "answer_relevancy": "Check whether generated_answer directly answers all parts of query.",
+        "answer_correctness": "Compare generated_answer with reference_answer for factual agreement.",
+        "hallucination_detection": "Flag unsupported or contradicted claims in generated_answer."
+      }
+    }
+  ]
+}
