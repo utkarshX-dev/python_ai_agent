@@ -1,0 +1,8 @@
+beautifulsoup4
+ddgs
+fastapi
+fastmcp
+openai
+python-dotenv
+requests
+uvicorn

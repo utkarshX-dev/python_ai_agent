@@ -1,4 +1,5 @@
 
+import atexit
 import os
 import json
 from types import SimpleNamespace
@@ -6,12 +7,19 @@ from types import SimpleNamespace
 from openai import OpenAI
 from dotenv import load_dotenv
 
-from tools import TOOLS, run_tools
+import mcp_client as mcp_tools
+from tools import TOOLS as LOCAL_TOOLS, run_tools
 from utilities.utilities import log
 from prompts.system_prompt import SYSTEM_PROMPT
 
 
 load_dotenv()
+
+mcp_tools.start()
+atexit.register(mcp_tools.stop)
+
+MCP_TOOL_NAMES = mcp_tools.NAMES
+AVAILABLE_TOOLS = mcp_tools.TOOLS + LOCAL_TOOLS
 
 MAX_STEPS = int(os.getenv("MAX_STEPS", "5"))
 
@@ -55,7 +63,7 @@ while True:
                 stream = client.chat.completions.create(
                     model=os.getenv("OPENAI_MODEL"),
                     messages=messages,
-                    tools=TOOLS,
+                    tools=AVAILABLE_TOOLS,
                     extra_body={"think": False},
                     stream=True
                 )
@@ -166,7 +174,16 @@ while True:
 
             try:
 
-                tool_results = run_tools(tool_calls)
+                tool_results = []
+                for tool_call in tool_calls:
+                    if tool_call.function.name in MCP_TOOL_NAMES:
+                        tool_results.append({
+                            "role": "tool",
+                            "tool_call_id": tool_call.id,
+                            "content": mcp_tools.run_tool(tool_call),
+                        })
+                    else:
+                        tool_results.extend(run_tools([tool_call]))
 
                 # Append tool results to conversation
                 for result in tool_results:
